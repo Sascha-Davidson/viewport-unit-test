@@ -7,15 +7,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="unit unit-vh" data-unit="vh">100vh</div>
-  <div class="unit unit-svh" data-unit="svh">100svh</div>
-  <div class="unit unit-lvh" data-unit="lvh">100lvh</div>
-  <div class="unit unit-dvh" data-unit="dvh">100dvh</div>
-  <div class="unit unit-vb" data-unit="vb">100vb</div>
-  <div class="unit unit-svb" data-unit="svb">100svb</div>
-  <div class="unit unit-lvb" data-unit="lvb">100lvb</div>
-  <div class="unit unit-dvb" data-unit="dvb">100dvb</div>
-  <div class="unit unit-percent" data-unit="%">100%</div>
+  <header class="site-header">
+    <span class="logo">Viewport units</span>
+    <nav class="site-nav" aria-label="Viewport unit">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="nav-toggle-label">All units</span>
+        <span class="nav-toggle-icon" aria-hidden="true">▾</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#all">All units</a>
+        <a href="#vh">vh</a>
+        <a href="#svh">svh</a>
+        <a href="#lvh">lvh</a>
+        <a href="#dvh">dvh</a>
+        <a href="#vb">vb</a>
+        <a href="#svb">svb</a>
+        <a href="#lvb">lvb</a>
+        <a href="#dvb">dvb</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="units">
+    <div class="unit unit-vh" data-unit="vh"><span class="label">100vh</span></div>
+    <div class="unit unit-svh" data-unit="svh"><span class="label">100svh</span></div>
+    <div class="unit unit-lvh" data-unit="lvh"><span class="label">100lvh</span></div>
+    <div class="unit unit-dvh" data-unit="dvh"><span class="label">100dvh</span></div>
+    <div class="unit unit-vb" data-unit="vb"><span class="label">100vb</span></div>
+    <div class="unit unit-svb" data-unit="svb"><span class="label">100svb</span></div>
+    <div class="unit unit-lvb" data-unit="lvb"><span class="label">100lvb</span></div>
+    <div class="unit unit-dvb" data-unit="dvb"><span class="label">100dvb</span></div>
+  </main>
 
   <script src="script.js"></script>
 </body>

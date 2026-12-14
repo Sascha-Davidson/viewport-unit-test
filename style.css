@@ -11,24 +11,133 @@ body {
 }
 
 body {
+  font-family: system-ui, sans-serif;
+  color: #333;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Header / nav (like a real site) ---------- */
+
+.site-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #1f2937;
+  color: #fff;
+}
+
+.logo {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-nav {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  gap: 0.25rem;
+  overflow: hidden;           /* lets JS see when the links don't fit */
+}
+
+.nav-links a {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  color: #d1d5db;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  background: #374151;
+  color: #fff;
+}
+
+.nav-links a[aria-current="page"] {
+  background: #fff;
+  color: #1f2937;
+  font-weight: 600;
+}
+
+/* Dropdown button: only shown when the links don't fit */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #4b5563;
+  border-radius: 6px;
+  background: #374151;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav-toggle-icon {
+  transition: transform 0.15s;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-icon {
+  transform: rotate(180deg);
+}
+
+/* Collapsed: links become a dropdown panel under the header */
+.site-header.collapsed .nav-toggle {
+  display: inline-flex;
+}
+
+.site-header.collapsed .nav-links {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0.5rem 1rem 0.75rem;
+  background: #1f2937;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.site-header.collapsed .nav-links.open {
+  display: flex;
+}
+
+/* ---------- Unit columns ---------- */
+
+.units {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  min-height: 100vh;
-  font-family: system-ui, sans-serif;
+  overflow-x: auto;           /* scroll the row here, never the whole page */
 }
 
 .unit {
-  flex: 1;
+  flex: 1 0 auto;
+  width: fit-content;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.25rem;
+  padding: 0 1rem;
   font-size: 1.25rem;
   font-weight: 600;
-  color: #333;
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  white-space: nowrap;
 }
 
 .unit .size {
@@ -37,17 +146,117 @@ body {
   color: #555;
 }
 
+/* Single-unit page: the one column fills the width */
+.units.single .unit {
+  flex: 1 1 auto;
+}
+
+/* Column colours (also used to fill the animation boxes below) */
+:root {
+  --bg-vh:  #ffe5e5;
+  --bg-svh: #fff2d9;
+  --bg-lvh: #fffbd6;
+  --bg-dvh: #e3f9e0;
+  --bg-vb:  #ddf4f7;
+  --bg-svb: #e0ebff;
+  --bg-lvb: #ebe3ff;
+  --bg-dvb: #fbe3f5;
+}
+
 /* Height-based viewport units */
-.unit-vh  { height: 100vh;  background: #ffe5e5; }
-.unit-svh { height: 100svh; background: #fff2d9; }
-.unit-lvh { height: 100lvh; background: #fffbd6; }
-.unit-dvh { height: 100dvh; background: #e3f9e0; }
+.unit-vh  { height: 100vh;  background: var(--bg-vh); }
+.unit-svh { height: 100svh; background: var(--bg-svh); }
+.unit-lvh { height: 100lvh; background: var(--bg-lvh); }
+.unit-dvh { height: 100dvh; background: var(--bg-dvh); }
 
 /* Block-axis viewport units (same as height in horizontal writing mode) */
-.unit-vb  { height: 100vb;  background: #ddf4f7; }
-.unit-svb { height: 100svb; background: #e0ebff; }
-.unit-lvb { height: 100lvb; background: #ebe3ff; }
-.unit-dvb { height: 100dvb; background: #fbe3f5; }
+.unit-vb  { height: 100vb;  background: var(--bg-vb); }
+.unit-svb { height: 100svb; background: var(--bg-svb); }
+.unit-lvb { height: 100lvb; background: var(--bg-lvb); }
+.unit-dvb { height: 100dvb; background: var(--bg-dvb); }
 
-/* Reference: percentage of the body */
-.unit-percent { align-self: stretch; height: auto; background: #eeeeee; }
+/* ---------- View transitions ---------- */
+
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Expand / collapse: one column morphs between thin and full width.
+   Show the snapshots unscaled so the text doesn't stretch. The box is
+   wider than the snapshot during the animation, so give it the column's
+   own colour (set by script.js) instead of leaving white stripes. */
+::view-transition-group(active-unit) {
+  overflow: clip;
+  background: var(--vt-active-bg, transparent);
+}
+
+::view-transition-old(active-unit),
+::view-transition-new(active-unit) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: center;
+}
+
+/* Collapse: the other columns get the same treatment. Their size and
+   position are animated from script.js (zoomOutRow), so they slide in
+   from the sides instead of fading in. */
+::view-transition-group(*.unit) {
+  overflow: clip;
+}
+
+/* Same colour fill for each of the other columns */
+::view-transition-group(unit-vh)  { background: var(--bg-vh); }
+::view-transition-group(unit-svh) { background: var(--bg-svh); }
+::view-transition-group(unit-lvh) { background: var(--bg-lvh); }
+::view-transition-group(unit-dvh) { background: var(--bg-dvh); }
+::view-transition-group(unit-vb)  { background: var(--bg-vb); }
+::view-transition-group(unit-svb) { background: var(--bg-svb); }
+::view-transition-group(unit-lvb) { background: var(--bg-lvb); }
+::view-transition-group(unit-dvb) { background: var(--bg-dvb); }
+
+::view-transition-new(*.unit) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: center;
+}
+
+html[data-vt="collapse"]::view-transition-new(*.unit):only-child {
+  animation: none;
+}
+
+/* Single -> single: slide sideways */
+::view-transition-group(units) {
+  overflow: clip;
+}
+
+::view-transition-old(units),
+::view-transition-new(units) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+/* Picked a unit to the left: everything moves left -> right */
+html[data-vt="from-left"]::view-transition-old(units) { animation-name: slide-out-right; }
+html[data-vt="from-left"]::view-transition-new(units) { animation-name: slide-in-left; }
+
+/* Picked a unit to the right: everything moves right -> left */
+html[data-vt="from-right"]::view-transition-old(units) { animation-name: slide-out-left; }
+html[data-vt="from-right"]::view-transition-new(units) { animation-name: slide-in-right; }
+
+@keyframes slide-in-left   { from { transform: translateX(-100%); } }
+@keyframes slide-in-right  { from { transform: translateX(100%); } }
+@keyframes slide-out-left  { to   { transform: translateX(-100%); } }
+@keyframes slide-out-right { to   { transform: translateX(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
