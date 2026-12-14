@@ -1,0 +1,53 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  min-height: 100vh;
+  font-family: system-ui, sans-serif;
+}
+
+.unit {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.unit .size {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #555;
+}
+
+/* Height-based viewport units */
+.unit-vh  { height: 100vh;  background: #ffe5e5; }
+.unit-svh { height: 100svh; background: #fff2d9; }
+.unit-lvh { height: 100lvh; background: #fffbd6; }
+.unit-dvh { height: 100dvh; background: #e3f9e0; }
+
+/* Block-axis viewport units (same as height in horizontal writing mode) */
+.unit-vb  { height: 100vb;  background: #ddf4f7; }
+.unit-svb { height: 100svb; background: #e0ebff; }
+.unit-lvb { height: 100lvb; background: #ebe3ff; }
+.unit-dvb { height: 100dvb; background: #fbe3f5; }
+
+/* Reference: percentage of the body */
+.unit-percent { align-self: stretch; height: auto; background: #eeeeee; }
